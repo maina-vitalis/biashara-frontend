@@ -1,0 +1,100 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/inter";
+
+/* Light-only design; kept so shadcn's `dark:` utilities stay opt-in via a class. */
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Brand extras (not part of shadcn's palette) */
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-highlight-soft: var(--highlight-soft);
+  --color-highlight-strong: var(--highlight-strong);
+
+  /* --radius = 10px (buttons). Cards use the brief's 18px. */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-card: 18px;
+
+  --shadow-card: 0 24px 48px -24px rgb(94 23 235 / 0.25);
+  --shadow-float: 0 12px 32px -12px rgb(29 11 69 / 0.18);
+}
+
+/*
+ * Brand tokens from the brief:
+ *   Purple #5E17EB · Orange #FF7A1F · Navy #1D0B45 · Lavender #F4EDFF
+ *   Muted #5B5475 · Border #E7E3F0
+ */
+:root {
+  --radius: 10px;
+
+  --background: #ffffff;
+  --foreground: #1d0b45;
+  --card: #ffffff;
+  --card-foreground: #1d0b45;
+  --popover: #ffffff;
+  --popover-foreground: #1d0b45;
+
+  --primary: #5e17eb;
+  --primary-foreground: #ffffff;
+  --secondary: #f4edff;
+  --secondary-foreground: #1d0b45;
+  --muted: #f4edff;
+  --muted-foreground: #5b5475;
+  --accent: #f4edff;
+  --accent-foreground: #5e17eb;
+  --destructive: #dc2626;
+
+  --border: #e7e3f0;
+  --input: #e7e3f0;
+  --ring: #5e17eb;
+
+  --highlight: #ff7a1f; /* badges, dots */
+  --highlight-foreground: #ffffff;
+  --highlight-soft: #ffeee2; /* chip background, peach circle */
+  --highlight-strong: #c2500a; /* orange text on light bg (AA contrast) */
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans antialiased;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading font-extrabold tracking-tight;
+  }
+}
