@@ -77,9 +77,9 @@
   --ring: #5e17eb;
 
   --highlight: #ff7a1f; /* badges, dots */
-  --highlight-foreground: #ffffff;
+  --highlight-foreground: #1d0b45; /* navy: 6.8:1 on orange (white is only 2.6:1) */
   --highlight-soft: #ffeee2; /* chip background, peach circle */
-  --highlight-strong: #c2500a; /* orange text on light bg (AA contrast) */
+  --highlight-strong: #b34a08; /* orange text on peach: 4.8:1 (AA) */
 }
 
 @layer base {
