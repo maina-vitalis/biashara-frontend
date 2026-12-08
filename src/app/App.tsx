@@ -1,11 +1,14 @@
+import { HeroSection } from '@/features/hero'
 import { SiteHeader } from '@/features/navigation'
 
-// Sections are added in tasks 4–6.
 function App() {
   return (
     <>
       <SiteHeader />
-      <main id="home" className="min-h-[150vh]" />
+      <main id="main">
+        <HeroSection />
+        {/* Pricing: tasks 5–6 */}
+      </main>
     </>
   )
 }
