@@ -1,27 +1,43 @@
+import { ArrowRight, Menu } from 'lucide-react'
+import { CheckItem, Container, SectionHeading } from '@/components/shared'
+import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 
-// Temporary theme check: replaced by the real sections in tasks 3–6.
+// Temporary primitives check: replaced by the real sections in tasks 3–6.
 function App() {
   return (
-    <main className="mx-auto flex min-h-svh max-w-3xl flex-col justify-center gap-6 p-6">
-      <span className="w-fit rounded-full bg-highlight-soft px-3 py-1 text-sm font-medium text-highlight-strong">
-        Smart Tech For Business
-      </span>
-      <h1 className="text-5xl">
-        Take your business <span className="text-primary">online</span>, the smart way.
-      </h1>
-      <p className="text-muted-foreground">Muted body text on white.</p>
-      <div className="flex gap-3">
-        <Button>Primary</Button>
-        <Button variant="outline">Outline</Button>
-      </div>
-      <div className="rounded-card border bg-card p-6 shadow-card">
-        Card · 18px radius
-        <span className="ml-2 rounded-full bg-highlight px-2 py-0.5 text-xs font-semibold text-highlight-foreground">
-          Most popular
-        </span>
-      </div>
-      <div className="rounded-card bg-secondary p-6">Lavender section background</div>
+    <main className="py-12">
+      <Container className="flex flex-col gap-8">
+        <div className="flex flex-wrap items-center gap-3">
+          <Badge variant="highlight-soft" size="lg">
+            <span aria-hidden="true" className="size-2 rounded-full bg-highlight" />
+            Smart Tech For Business
+          </Badge>
+          <Badge variant="highlight">Most popular</Badge>
+        </div>
+        <div className="flex flex-wrap items-center gap-3">
+          <Button size="xl">
+            Start your project <ArrowRight data-icon="inline-end" />
+          </Button>
+          <Button size="xl" variant="outline">See our work</Button>
+          <Button size="lg">Get a quote</Button>
+          <Button size="icon-lg" variant="outline" aria-label="Open menu" className="border-border border">
+            <Menu />
+          </Button>
+        </div>
+        <ul className="flex flex-wrap gap-6 font-medium">
+          <CheckItem>Mobile-friendly</CheckItem>
+          <CheckItem>M-PESA ready</CheckItem>
+          <CheckItem>Local support</CheckItem>
+        </ul>
+        <div className="rounded-card bg-secondary py-12">
+          <SectionHeading
+            eyebrow="Pricing"
+            title="Simple pricing for every stage"
+            description="Pick a package that fits your business today. You can always grow into the next one."
+          />
+        </div>
+      </Container>
     </main>
   )
 }
