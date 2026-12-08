@@ -1,5 +1,6 @@
 import { HeroSection } from '@/features/hero'
 import { SiteHeader } from '@/features/navigation'
+import { PricingSection } from '@/features/pricing'
 
 function App() {
   return (
@@ -7,7 +8,7 @@ function App() {
       <SiteHeader />
       <main id="main">
         <HeroSection />
-        {/* Pricing: tasks 5–6 */}
+        <PricingSection />
       </main>
     </>
   )
