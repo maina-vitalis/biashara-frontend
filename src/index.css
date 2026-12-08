@@ -87,7 +87,8 @@
     @apply border-border outline-ring/50;
   }
   html {
-    @apply font-sans antialiased;
+    /* Anchor jumps land below the sticky header (64px / 76px tall). */
+    @apply scroll-pt-16 font-sans antialiased motion-safe:scroll-smooth md:scroll-pt-[76px];
   }
   body {
     @apply bg-background text-foreground;
