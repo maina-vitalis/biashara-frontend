@@ -1,20 +1,20 @@
-import { Menu, X } from 'lucide-react'
-import { Container } from '@/components/shared'
-import { Button } from '@/components/ui/button'
-import { quoteCta } from '../data/nav-links'
-import { useMobileMenu } from '../hooks/use-mobile-menu'
-import { DesktopNav } from './desktop-nav'
-import { Logo } from './logo'
-import { MobileNav } from './mobile-nav'
+import { Menu, X } from "lucide-react";
+import { Container } from "@/components/shared";
+import { Button } from "@/components/ui/button";
+import { quoteCta } from "../data/nav-links";
+import { useMobileMenu } from "../hooks/use-mobile-menu";
+import { DesktopNav } from "./desktop-nav";
+import { Logo } from "./logo";
+import { MobileNav } from "./mobile-nav";
 
-const MOBILE_NAV_ID = 'mobile-nav'
+const MOBILE_NAV_ID = "mobile-nav";
 
 export function SiteHeader() {
-  const { isOpen, toggle, close, toggleRef } = useMobileMenu()
+  const { isOpen, toggle, close, toggleRef } = useMobileMenu();
 
   return (
     <header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/85">
-      <Container className="flex h-16 items-center justify-between gap-6 md:h-[76px]">
+      <Container className="flex h-16 items-center justify-between gap-6 md:h-19">
         <Logo />
         <DesktopNav />
 
@@ -30,7 +30,7 @@ export function SiteHeader() {
           className="border border-border lg:hidden"
           aria-expanded={isOpen}
           aria-controls={MOBILE_NAV_ID}
-          aria-label={isOpen ? 'Close menu' : 'Open menu'}
+          aria-label={isOpen ? "Close menu" : "Open menu"}
           onClick={toggle}
         >
           {isOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
@@ -39,5 +39,5 @@ export function SiteHeader() {
 
       <MobileNav id={MOBILE_NAV_ID} isOpen={isOpen} onNavigate={close} />
     </header>
-  )
+  );
 }

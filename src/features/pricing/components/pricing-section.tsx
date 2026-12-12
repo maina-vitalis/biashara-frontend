@@ -1,18 +1,22 @@
-import { useState } from 'react'
-import { Container, SectionHeading } from '@/components/shared'
-import { cn } from '@/lib/utils'
-import { plans } from '../data/plans'
-import type { BillingCycle } from '../types'
-import { BillingToggle } from './billing-toggle'
-import { PricingCard } from './pricing-card'
+import { useState } from "react";
+import { Container, SectionHeading } from "@/components/shared";
+import { cn } from "@/lib/utils";
+import { plans } from "../data/plans";
+import type { BillingCycle } from "../types";
+import { BillingToggle } from "./billing-toggle";
+import { PricingCard } from "./pricing-card";
 
-const TITLE_ID = 'pricing-title'
+const TITLE_ID = "pricing-title";
 
 export function PricingSection() {
-  const [cycle, setCycle] = useState<BillingCycle>('one-off')
+  const [cycle, setCycle] = useState<BillingCycle>("one-off");
 
   return (
-    <section id="pricing" aria-labelledby={TITLE_ID} className="bg-secondary py-16 md:py-20 lg:py-24">
+    <section
+      id="pricing"
+      aria-labelledby={TITLE_ID}
+      className="bg-secondary py-16 md:py-20 lg:py-24"
+    >
       <Container>
         <SectionHeading
           eyebrow="Pricing"
@@ -24,23 +28,28 @@ export function PricingSection() {
         <div className="mt-8 flex justify-center">
           <BillingToggle value={cycle} onChange={setCycle} />
         </div>
+
         {/* Tells screen-reader users the prices changed. */}
         <p className="sr-only" aria-live="polite">
-          Showing {cycle === 'monthly' ? 'monthly' : 'one-off'} prices
+          Showing {cycle === "monthly" ? "monthly" : "one-off"} prices
         </p>
 
         <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {plans.map((plan, index) => {
             // On tablet the last card spans both columns when it would sit alone.
-            const isLoneLast = index === plans.length - 1 && plans.length % 2 === 1
+            const isLoneLast =
+              index === plans.length - 1 && plans.length % 2 === 1;
             return (
-              <li key={plan.id} className={cn(isLoneLast && 'md:col-span-2 lg:col-span-1')}>
+              <li
+                key={plan.id}
+                className={cn(isLoneLast && "md:col-span-2 lg:col-span-1")}
+              >
                 <PricingCard plan={plan} cycle={cycle} />
               </li>
-            )
+            );
           })}
         </ul>
       </Container>
     </section>
-  )
+  );
 }

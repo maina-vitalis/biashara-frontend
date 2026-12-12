@@ -1,6 +1,6 @@
-import mascots from '@/assets/mascots.webp'
-import { heroActivity } from '../data/hero-content'
-import { ActivityCard } from './activity-card'
+import mascots from "@/assets/mascots.webp";
+import { heroActivity } from "../data/hero-content";
+import { ActivityCard } from "./activity-card";
 
 /**
  * Mascots standing in a lavender circle. Sizes are set on the wrapper; the
@@ -9,8 +9,11 @@ import { ActivityCard } from './activity-card'
  */
 export function HeroIllustration() {
   return (
-    <div className="relative mx-auto aspect-[420/437] w-[270px] md:w-[340px] lg:mr-6 lg:w-[360px] xl:mr-8 xl:w-[420px]">
-      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 aspect-square rounded-full bg-secondary" />
+    <div className="relative mx-auto aspect-420/437 w-67.5 md:w-85 lg:mr-6 lg:w-90 xl:mr-8 xl:w-105">
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-0 aspect-square rounded-full bg-secondary"
+      />
       <img
         src={mascots}
         alt="Biashara Softwares mascots: an orange fox and a purple fox cub in Biashara Softwares T-shirts"
@@ -32,5 +35,5 @@ export function HeroIllustration() {
         />
       </div>
     </div>
-  )
+  );
 }

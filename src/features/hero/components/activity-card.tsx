@@ -1,14 +1,19 @@
-import { cn } from '@/lib/utils'
-import type { ActivityItem } from '../types'
+import { cn } from "@/lib/utils";
+import type { ActivityItem } from "../types";
 
-type ActivityCardProps = ActivityItem & { className?: string }
+type ActivityCardProps = ActivityItem & { className?: string };
 
 /** A small floating "notification" that decorates the hero illustration. */
-export function ActivityCard({ title, detail, live, className }: ActivityCardProps) {
+export function ActivityCard({
+  title,
+  detail,
+  live,
+  className,
+}: ActivityCardProps) {
   return (
     <div
       className={cn(
-        'rounded-xl border bg-card px-4 py-2.5 text-left whitespace-nowrap shadow-float',
+        "rounded-xl border bg-card px-4 py-2.5 text-left whitespace-nowrap shadow-float",
         className,
       )}
     >
@@ -18,5 +23,5 @@ export function ActivityCard({ title, detail, live, className }: ActivityCardPro
       </p>
       <p className="text-[13px] text-muted-foreground">{detail}</p>
     </div>
-  )
+  );
 }
